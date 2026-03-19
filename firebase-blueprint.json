@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User's health profile and goals",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "weight": { "type": "number" },
+        "height": { "type": "number" },
+        "goal": { "type": "string", "enum": ["emagrecer", "ganhar massa", "manter"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name"]
+    },
+    "Meal": {
+      "title": "Meal Record",
+      "description": "Food intake record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "foods": { "type": "array", "items": { "type": "string" } },
+        "calories": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "foods", "calories"]
+    },
+    "Water": {
+      "title": "Water Intake",
+      "description": "Daily water consumption",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "amount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "amount"]
+    },
+    "Exercise": {
+      "title": "Exercise Record",
+      "description": "Physical activity log",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "type": { "type": "string" },
+        "duration": { "type": "number" },
+        "intensity": { "type": "string", "enum": ["baixa", "moderada", "alta"] },
+        "caloriesBurned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "type", "duration", "intensity", "caloriesBurned"]
+    },
+    "Sleep": {
+      "title": "Sleep Record",
+      "description": "Sleep duration and quality",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "hours": { "type": "number" },
+        "quality": { "type": "number", "description": "1-5 scale" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "hours", "quality"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/meals/{mealId}": {
+      "schema": "Meal",
+      "description": "Meal logs"
+    },
+    "/water/{waterId}": {
+      "schema": "Water",
+      "description": "Water intake logs"
+    },
+    "/exercises/{exerciseId}": {
+      "schema": "Exercise",
+      "description": "Exercise logs"
+    },
+    "/sleep/{sleepId}": {
+      "schema": "Sleep",
+      "description": "Sleep logs"
+    }
+  }
+}
